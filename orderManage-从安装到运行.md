@@ -593,3 +593,6 @@ watcher对象还包含其他一些方法。
     watcher.remove(filepath)：从watcher对象中移走一个监视的文件。
 
 最后附上gulp的常用插件及简单用法[传送门](https://github.com/newbetagroup/orderManage/wiki/gulp%E5%B8%B8%E7%94%A8%E6%8F%92%E4%BB%B6%E5%8F%8A%E7%AE%80%E5%8D%95%E4%BD%BF%E7%94%A8)
+
+
+> 后记： 到这里这篇文档就结束了，涉及内容和工具比较多，不懂的地方需结合代码反复研读，并善于使用goole。好了，下班~
