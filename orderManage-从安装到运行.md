@@ -391,6 +391,30 @@ npm cache clean
 
 > 查看[bower configuration](https://bower.io/docs/config/)
 
+全部包下载完以后，需要改两个地方
+```
+// 1. text-angular  找到resources/assets/bower/textAngular/.bower.json
+"main": [
+    "./dist/textAngular.js",
+    "./dist/textAngular-sanitize.js",
+    "./dist/textAngularSetup.js",
+    "./dist/textAngular.css"
+  ]
+ // textAngular-sanitize 与 angular-sanitize 重，删除
+ "main": [
+    "./dist/textAngular.js",
+    "./dist/textAngularSetup.js",
+    "./dist/textAngular.css"
+  ]
+  
+ // 针对ng-table  这是因为一开始开发项目的时候页面用的是blade而不是html, 界定符{{}} 冲突了。
+{{getFilterPlaceholderValue(filter, name)}}
+//全部改成
+[: getFilterPlaceholderValue(filter, name) :]
+
+//建议在上边修改完后，bower.json 的 text-angular 改成固定版本，这样再 bower update 时就不需要再改。
+```
+
 ### bower的常用命令
 
 命令 | 解释
