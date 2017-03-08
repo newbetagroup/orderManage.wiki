@@ -5,7 +5,7 @@
 
 2. [从安装到运行](https://github.com/newbetagroup/orderManage/wiki/orderManage-%E4%BB%8E%E5%AE%89%E8%A3%85%E5%88%B0%E8%BF%90%E8%A1%8C)
 
-3. 
+3. [angular 1.6.2 API](https://code.angularjs.org/1.6.2/docs/api)
 
 
 > ### 部分整理于互联网
