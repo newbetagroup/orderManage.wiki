@@ -1,12 +1,24 @@
 >  针对该文档有几点说明：  
-  1. json 代码的注释是为了方便说明写的，实际环境是不允许有注释的
-  2. 下面内容不能保证完全的正确性，但都是我测试过的，基本是正确的
 
-***
-
+> 1. json 代码的注释是为了方便说明写的，实际环境是不允许有注释的
+>
+> 2. 下面内容不能保证完全的正确性，但都是我测试过的，基本是正确的
+>
+> 3. 文档中遇到 ‘you must do’ 时， 为必须执行的操作，这些操作如执行命令，修改配置项等等.其他的为相关知识解释与扩展。
+>
+> 4. 文档中有涉及到文件目录时，请相应的替换成你自己的目录，包括各个安装目录，项目目录等
 
 ## 安装git 分布式版本控制系统
+
+```
+// (1 you must do
+
+下载安装git客户端,下载地址见下方。
+
+// end you must do 1)
+```
 [下载地址](https://git-scm.com/download/win)  
+
 常用的命令：
 ```
 //当前文件夹的所有修改添加至暂存区
@@ -25,10 +37,14 @@ git status
 
 ## 下载源码
 
-打开`git bash`,进入网站根目录，如我的`xampp`集成环境是`E:\xampp\xampp\htdocs`
 ```
+//(2 you must do
+
+// 打开`git bash`,进入网站根目录，如我的`xampp`集成环境是`E:\xampp\xampp\htdocs`
 cd E:\xampp\xampp\htdocs
 git clone git@github.com:newbetagroup/orderManage.git
+
+// end you must do 2)
 ```
 
 ## composer 安装
@@ -37,6 +53,8 @@ git clone git@github.com:newbetagroup/orderManage.git
 
 以我的`xampp`集成环境为例：
 ```
+//(3 you must do
+
 //1. 查看php.ini, 确保下面几个模块启用
 extension=php_openssl.dll, 
 extension=php_curl.dll, 
@@ -61,11 +79,18 @@ composer config -g repositories.packagist composer http://packagist.phpcomposer.
     {"type": "composer", "url": "http://packagist.phpcomposer.com"},
     {"packagist": false}
 ]
+
+//end you must do 3)
 ```
-安装完以后
+
+下载安装完`composer`以后
 ```
+//(4 you must do
+
 cd cd E:/xampp/xampp/htdocs/ordermanage
 composer install
+
+// end you must do 4)
 ```
 
 `composer install` or `composer update` 是根据`composer.json`文件进行下载更新依赖包的
@@ -173,13 +198,41 @@ composer install
 
 > 更多内容查看[composer中文文档](http://docs.phpcomposer.com/04-schema.html)
 
+
+## laravel配置等
+```
+(5 you must do
+
+//拷贝根目录下的.env.example成.env, 修改下面的配置项
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_DATABASE=
+DB_USERNAME=root
+DB_PASSWORD=
+
+// 自动生成.env 的 APP_KEY, 命令行里执行
+php artisan key:generate
+
+//执行完key:generate后你的.env配置文件的APP_KEY应该是随机的32位字符串
+APP_KEY=oXlla8AUwAcuP7y2kYPPIwYdu8Ciqxlk
+
+// end you must do 5)
+```
+
 ## 安装 node.js
 
 后边所用的`npm`,`bower`都依赖于`node`执行环境
 
-> [windowsX64 node地址](https://nodejs.org/en/)
 
-选择`LTS`版本的 `nodejs` 安装后, 已经自带了 `npm@3.10.10`
+> [windowsX64 node地址](https://nodejs.org/en/) 
+
+```
+// (6 you must do
+
+// 下载安装node，地址见上方，选择`LTS`版本的 `nodejs` 安装后, 已经自带了 `npm@3.10.10`
+
+// end you must do 6)
+```
 
 ## npm install
 
@@ -305,6 +358,18 @@ npm install -g cnpm --registry=https://registry.npm.taobao.org
 cnpm install
 ```
 
+```
+// (7 you must do
+
+//在命令行执行命令
+// 中国镜像
+npm install -g cnpm --registry=https://registry.npm.taobao.org
+
+cnpm install
+
+// end you must do 7)
+```
+
 ### `npm`常用的命令
 **如要查看某一个命令的详细信息，`terminal` 中可以使用`npm help`, 如`npm help install`**
 
@@ -336,7 +401,11 @@ cnpm install
 
 ### 全局安装 `bower`
 ```
+// (8 you must do
+
 cnpm install bower -g
+
+// end you must do 8)
 ```
 
 > `bower install`, `bower update`是根据`bower.json`文件进行下载更新依赖包的
@@ -367,6 +436,7 @@ cnpm install bower -g
 
 ### 下载依赖包
 ```
+// (9 you must do
 bower install
 //error
 bower angular-ui-router#~0.3.1  ENOGIT git is not installed or not in the PATH
@@ -378,8 +448,10 @@ E:\git\Git\bin;E:\git\Git\cmd
 
 bower install
 
-//在安装bootstrap时发生错误：Stack trace: Error: EPERM, unlink.  google 后去除了npm 的缓存，再次顺利。
+//在安装bootstrap时发生错误：Stack trace: Error: EPERM, unlink.  google 后去除了npm 的缓存，再次 bower install 顺利。
 npm cache clean
+
+// end you must do 9)
 ```
 
 安装的包默认放在`bower_compontents`目录下。注意到项目根目录下我建了一个`.bowerrc`文件，可以用于配置bower,如安装目录、超时等。内容如下
@@ -389,10 +461,10 @@ npm cache clean
 }
 ```
 
-> 查看[bower configuration](https://bower.io/docs/config/)
-
 全部包下载完以后，需要改两个地方
 ```
+//(10 you must do
+
 // 1. text-angular  找到resources/assets/bower/textAngular/.bower.json
 "main": [
     "./dist/textAngular.js",
@@ -413,7 +485,11 @@ npm cache clean
 [: getFilterPlaceholderValue(filter, name) :]
 
 //建议在上边修改完后，bower.json 的 text-angular 改成固定版本，这样再 bower update 时就不需要再改。
+
+// end you must do 10)
 ```
+
+> 查看[bower configuration](https://bower.io/docs/config/)
 
 ### bower的常用命令
 
@@ -451,8 +527,12 @@ uninstall|删除项目的包
 ## 安装 `gulp`
 > `gulp` 自动化构建工具, 从而提高效率
 ```
+// (11 you must do
+
 // 全局安装 gulp
 cnpm install -g gulp
+
+// end you must do 11)
 ```
 
 这里是全局的安装，在前面`npm install`时其实已经在项目里安装了`gulp`。
@@ -469,9 +549,14 @@ OR
 
 执行`task`
 ```
+//(12 you must do
+
 gulp
+
+// end you must do 12)
 ```
-> 执行完`gulp`命令后，访问该网站，已经能正常运行了。下面是gulp的补充。
+
+> 此时，访问该网站，已经能正常运行了。下面是gulp的补充。
 
 当然也可以执行单个`task`
 ```
@@ -481,6 +566,7 @@ gulp bower-js
 
 如果要压缩， 加上`--production`
 ```
+//当用于生产环境时， 替代 gulp
 gulp --production
 ```
 
@@ -617,6 +703,8 @@ watcher对象还包含其他一些方法。
     watcher.remove(filepath)：从watcher对象中移走一个监视的文件。
 
 最后附上gulp的常用插件及简单用法[传送门](https://github.com/newbetagroup/orderManage/wiki/gulp%E5%B8%B8%E7%94%A8%E6%8F%92%E4%BB%B6%E5%8F%8A%E7%AE%80%E5%8D%95%E4%BD%BF%E7%94%A8)
+
+
 
 
 > 后记： 到这里这篇文档就结束了，涉及内容和工具比较多，不懂的地方需结合代码反复研读，并善于使用goole。好了，下班~
